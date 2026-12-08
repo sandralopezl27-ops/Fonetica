@@ -42,6 +42,7 @@ svg.arc path.h{stroke:transparent;stroke-width:22;pointer-events:stroke;cursor:p
 .opt.pic{font-size:68px;padding:12px 8px}
 .opt img{width:100%;height:110px;object-fit:cover;border-radius:12px;display:block}
 .opt.ok{background:var(--okb);border-color:var(--ok)}.opt.bad{background:var(--badb);border-color:var(--bad)}
+.lockic{font-size:56px}.pw{font:inherit;font-size:20px;padding:10px 14px;border:3px solid var(--ln);border-radius:14px;margin:8px 0;width:min(100%,260px);text-align:center;background:var(--card);color:var(--ink)}
 .stat{display:flex;justify-content:space-between;font-weight:700;color:var(--sub)}
 @media(max-width:700px){.lay{grid-template-columns:1fr}.chr{position:static;order:-1;display:flex;align-items:center;gap:10px}.chr img{max-width:70px}.fb{font-size:50px}}
 </style></head><body>
@@ -63,21 +64,22 @@ const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 
 const S=Object.fromEntries("s sss,a ah,t tuh,p puh,u uh,i ih,n nnn,m mmm,e eh,o oh,d duh,r rrr,h huh,f fff,c kuh,k kuh,ck kuh,b buh,v vvv,l lll,qu kwuh,g guh,y yuh,ee ee,ai ay,sh shhh,ar arr,ch chuh,j juh,w wuh,or or,oa oh,ng ing,er urr,ie eye,z zzz,x ks,oo ooh,th thhh,ou ow,oi oy,ue yoo,ui oo,-o oh,ore or,aw aw,wa wo,ph fff,eer eer,air air,ow ow,old old,wor wur,igh eye,dge juh,a_e ay,i_e eye,o_e oh,u_e yoo,ll lll,zz zzz,pp puh".split(",").map(x=>x.split(" ")));
 Object.assign(S,{s:"ssuh",m:"mmuh",f:"ffuh",v:"vvuh",z:"zzuh",zz:"zzuh",l:"lluh",ll:"lluh",n:"nnuh",r:"rruh",x:"kss",sh:"shh",th:"thh",ng:"ing"});
-const E=Object.fromEntries("sun ☀️,ant 🐜,pin 📌,pan 🍳,nut 🥜,tin 🥫,pup 🐶,nap 😴,tap 🚰,up ⬆️,man 👨,map 🗺️,mop 🧹,hen 🐔,pen 🖊️,ten 🔟,net 🥅,red 🔴,pot 🍲,hot 🔥,drum 🥁,rat 🐀,run 🏃,hat 🎩,ham 🍖,hut 🛖,fist ✊,mum 👩,dad 🧔,cat 🐱,cap 🧢,cup ☕,kid 🧒,kit 🧰,duck 🦆,sock 🧦,pack 🎒,rock 🪨,bat 🦇,bed 🛏️,bin 🗑️,bus 🚌,bun 🍞,van 🚐,vet 🧑‍⚕️,vest 🦺,lamp 💡,lip 👄,squid 🦑,bag 👜,pig 🐷,leg 🦵,log 🪵,bug 🐛,tree 🌳,bee 🐝,feet 🦶,seed 🌱,rain 🌧️,train 🚆,sail ⛵,mail ✉️,ship 🚢,shop 🏪,fish 🐟,dish 🍽️,car 🚗,arm 💪,card 💳,chip 🍟,chat 💬,web 🕸️,jet ✈️,jug 🏺,wave 🌊,wind 🌬️,wing 🪽,ring 💍,king 🤴,boat 🚤,coat 🧥,goat 🐐,soap 🧼,home 🏠,rope 🪢,bone 🦴,fork 🍴,corn 🌽,horn 📯,bike 🚲,time ⏰,pie 🥧,tie 👔,gift 🎁,game 🎮,sister 👧,zip 🤐,zoo 🦁,box 📦,fox 🦊,six 6️⃣,moon 🌙,pool 🏊,boot 🥾,spoon 🥄,cloud ☁️,mouth 👄,coin 🪙,oil 🛢️,cube 🧊,blue 🔵,moth 🦋,fruit 🍎,suit 🤵,suitcase 🧳,saw 🪚,paw 🐾,claw 🦀,swan 🦢,wand 🪄,phone 📱,photo 📷,dolphin 🐬,elephant 🐘,graph 📈,deer 🦌,cheer 📣,store 🏬,shore 🏖️,disco 🪩,judo 🥋,hippo 🦛,fruitcake 🍰,hair 💇,chair 🪑,stair 🪜,airport 🛫,cow 🐄,clown 🤡,crown 👑,town 🏘️,brown 🟤,owl 🦉,gold 🥇,cold 🥶,old 👴,worm 🪱,world 🌍,night 🌃,light 🔦,flight 🛩️,bridge 🌉,badge 🏅,fight 🥊".split(",").map(x=>x.split(" ")));
+const E=Object.fromEntries("sun ☀️,ant 🐜,pin 📌,pan 🍳,nut 🥜,tin 🥫,pup 🐶,nap 😴,tap 🚰,up ⬆️,man 👨,map 🗺️,mop 🧹,hen 🐔,pen 🖊️,ten 🔟,net 🥅,red 🔴,pot 🍲,hot 🔥,drum 🥁,rat 🐀,run 🏃,hat 🎩,ham 🍖,hut 🛖,fist ✊,mum 👩,dad 🧔,cat 🐱,cap 🧢,cup ☕,kid 🧒,kit 🧰,duck 🦆,sock 🧦,pack 🎒,rock 🪨,bat 🦇,bed 🛏️,bin 🗑️,bus 🚌,bun 🍞,van 🚐,vet 🧑‍⚕️,vest 🦺,lamp 💡,lip 👄,squid 🦑,bag 👜,pig 🐷,leg 🦵,log 🪵,bug 🐛,tree 🌳,bee 🐝,feet 🦶,seed 🌱,rain 🌧️,train 🚆,sail ⛵,mail ✉️,ship 🚢,shop 🏪,fish 🐟,dish 🍽️,car 🚗,arm 💪,card 💳,chip 🍟,chat 💬,web 🕸️,jet ✈️,jug 🏺,wave 🌊,wind 🌬️,wing 🪽,ring 💍,king 🤴,boat 🚤,coat 🧥,goat 🐐,soap 🧼,home 🏠,rope 🪢,bone 🦴,fork 🍴,corn 🌽,horn 📯,bike 🚲,time ⏰,pie 🥧,tie 👔,gift 🎁,game 🎮,sister 👧,zip 🤐,zoo 🦁,box 📦,fox 🦊,six 6️⃣,moon 🌙,pool 🏊,boot 🥾,spoon 🥄,cloud ☁️,mouth 👄,coin 🪙,oil 🛢️,cube 🧊,blue 🔵,moth 🦋,fruit 🍎,suit 🤵,suitcase 🧳,saw 🪚,paw 🐾,claw 🦀,swan 🦢,wand 🪄,phone 📱,photo 📷,dolphin 🐬,elephant 🐘,graph 📈,deer 🦌,cheer 📣,store 🏬,shore 🏖️,disco 🪩,judo 🥋,hippo 🦛,fruitcake 🍰,hair 💇,chair 🪑,stair 🪜,airport 🛫,cow 🐄,clown 🤡,crown 👑,town 🏘️,brown 🟤,owl 🦉,gold 🥇,cold 🥶,old 👴,worm 🪱,world 🌍,night 🌃,light 🔦,flight 🛩️,bridge 🌉,badge 🏅,fight 🥊,pencil ✏️,cake 🎂,lake 🏞️,name 📛,cave ⛰️,snake 🐍,gate 🚪,like 👍,dive 🤿,five 5️⃣,nine 9️⃣,kite 🪁,hole 🕳️,joke 🤣,stone 🪨,code 💻,dune 🏜️,meme 😂,complete ✅,toad 🐸,goal 🥅,book 📖,look 👀,foot 🦶,cook 🧑‍🍳,hook 🪝,wood 🪵,good 👍,bath 🛁,path 🛤️,fly 🪰,cry 😢,shy 🙈,spy 🕵️,party 🎉,happy 😀,bunny 🐰,funny 🤪,sunny 🌞,priest ⛪,sea 🌊,tea 🍵,pea 🫛,meat 🥩,leaf 🍃,bean 🫘,seat 💺,team 👥,beach 🏖️,day 📅,play ⚽,say 🗣️,hay 🌾,bay 🏝️,may 📆,pay 💶,stay 🛌,tray 🍱,clay 🏺,bird 🐦,girl 👧,sir 🤵,first 🥇,shirt 👕,skirt 👗,fur 🧶,turn 🔄,burn 🔥,hurt 🤕,curl ➰,burst 💥,boy 👦,toy 🧸,joy 😄,soy 🫘,coy 😊,ploy 🧩,door 🚪,floor ⬛,four 4️⃣,pour 🫗,court ⚖️,fourth 4️⃣,boar 🐗,roar 🦁,soar 🦅,board 🛹,talk 💬,walk 🚶,chalk 🖍️,stalk 🌿,ball 🏀,call 📞,tall 🦒,wall 🧱,fall 🍂,haul 🚛,fault ❗,launch 🚀,sauce 🥫,haunt 👻,maul 🐻,care 💝,share 🤝,dare 😈,bare 🦶,rare 💎,hare 🐇,stare 👁️,bear 🐻,pear 🍐,wear 👕,swear 🤬,there 👉,their 👨‍👩‍👧,heir 👑,peace ☮️,belief 💭,field 🌾,chief 🧑‍✈️,shield 🛡️,tube 🧪,rule 📏,pole ⛳".split(",").map(x=>x.split(" ")));
 
 const M={oa:"oa,o_e",ie:"ie,i_e",ue:"ue,u_e"};
 const RAW=[
 [0,[["s","s.a.t s.i.t s.i.p s.u.n s.p.i.n s.n.a.p s.p.i.t s.p.a.t"],["a","a.t a.n a.n.t p.a.n t.a.p p.a.n.t t.a.n p.a.t"],["t","t.i.n t.i.p t.i.n.t t.u.t i.t t.i.p.s t.i.n.s t.a.p.s"],["p","p.i.p p.u.p p.u.n.t p.i.t p.u.n s.n.i.p p.i.n p.u.n.s"],["u","u.p u.s s.u.p s.p.u.n n.u.n s.t.u.n n.u.t.s n.u.t"],["i","i.n s.i.n p.i.n.s p.i.t.s s.i.t.s s.i.p.s s.p.i.n.s n.i.p.s"],["n","n.a.n n.i.t n.a.p n.i.p p.a.n.s a.n.t.s n.a.p.s s.n.i.p.s"]]],
 [0,[["m","m.a.n m.a.t m.a.p m.u.m m.u.d m.o.p m.e.n m.e.t"],["e","e.n.d p.e.n t.e.n n.e.t r.e.d s.e.t h.e.n d.e.n"],["o","o.n d.o.t p.o.t h.o.t t.o.p n.o.t r.o.d n.o.d"],["d","d.a.d d.i.p d.i.d d.i.m d.u.s.t d.r.i.p d.r.o.p d.r.u.m"],["r","r.a.t r.a.p r.i.p r.u.n r.a.n r.e.s.t r.u.s.t r.a.m.p"],["h","h.a.t h.i.t h.u.m h.o.p h.i.d h.i.m h.u.t h.a.m"],["f","f.a.t f.a.n f.i.t f.u.n f.i.n f.e.d f.i.s.t f.u.n.d"]]],
-[0,[["c","c.a.t c.a.p c.o.t c.u.p c.u.t c.a.n c.o.d c.o.s.t"],["k","k.i.t k.i.d k.i.n k.e.p.t s.k.i.p s.k.i.n d.e.s.k t.a.s.k"],["ck","d.u.ck k.i.ck s.o.ck p.i.ck n.e.ck d.e.ck p.a.ck r.o.ck"],["b","b.a.t b.e.d b.i.n b.u.s b.u.d b.i.b b.u.n b.i.t"],["v","v.a.n v.e.t v.a.t v.e.s.t v.i.m v.a.n.s v.e.t.s v.e.n.d"],["l","l.a.p l.i.d l.i.p l.o.t l.e.t l.a.d l.a.m.p l.i.m.p"],["qu","qu.i.t qu.i.d qu.i.p qu.i.ck qu.a.ck qu.i.l.t qu.e.s.t s.qu.i.d"]]],
-[0,[["g","b.a.g g.a.p r.a.g l.e.g p.e.g p.i.g l.o.g b.u.g g.u.m g.u.ll"],["y","y.e.s y.e.t y.u.m y.a.p y.a.k y.u.ck y.u.p y.e.l.p"],["ee","s.ee b.ee f.ee.d s.ee.d d.ee.p f.ee.t k.ee.p t.r.ee"],["ai","r.ai.n t.ai.l n.ai.l p.ai.n m.ai.l s.ai.l p.ai.d t.r.ai.n"],["sh","sh.i.p sh.o.p sh.i.n sh.e.d f.i.sh d.i.sh r.u.sh sh.u.t"],["ar","c.ar f.ar b.ar ar.t ar.m f.ar.m p.ar.k c.ar.d"],["ch","ch.i.p ch.o.p ch.i.n ch.a.t m.u.ch s.u.ch r.i.ch ch.e.ck"]]],
-[0,[["j","j.a.m j.e.t j.u.g j.u.m.p j.o.g j.a.b j.i.g j.e.s.t"],["w","w.e.b w.i.n w.e.t w.a.g w.i.n.d w.a_e.v w.a_e.k w.i_e.d"],["or","f.or f.or.k c.or.k b.or.n c.or.n h.or.n sh.or.t s.p.or.t"],["oa","b.oa.t c.oa.t r.oa.d s.oa.p g.oa.t h.o_e.m b.o_e.n r.o_e.p"],["ng","r.i.ng k.i.ng s.o.ng l.o.ng s.i.ng w.i.ng h.a.ng s.a.ng"],["er","h.er f.er.n h.er.d n.e.v.er r.i.v.er u.n.d.er s.i.s.t.er w.i.n.t.er"],["ie","l.ie p.ie t.ie d.ie h.i_e.d r.i_e.d b.i_e.k t.i_e.m"],["+","g.i.f.t g.u.l.p g.a_e.m g.a_e.t"]]],
-[0,[["z","z.i.p z.a.p z.a.g z.e.s.t z.oo z.oo.m b.u.zz f.i.zz"],["x","b.o.x f.o.x s.i.x m.i.x w.a.x f.i.x t.a.x n.e.x.t"],["oo","m.oo.n s.oo.n f.oo.d p.oo.l b.oo.t c.oo.l r.oo.f s.p.oo.n"],["th","th.i.s th.a.t th.e.n th.e.m w.i.th th.i.n th.i.ck m.o.th"],["ou","ou.t l.ou.d c.l.ou.d m.ou.th sh.ou.t r.ou.n.d s.ou.n.d f.ou.n.d"],["oi","oi.l c.oi.n j.oi.n b.oi.l f.oi.l s.oi.l p.oi.n.t m.oi.s.t"],["ue","r.u_e.d c.u_e.t t.u_e.b t.u_e.n c.u_e.b b.l.ue g.l.ue c.l.ue"]]],
-[0,[["ui","f.r.ui.t f.r.ui.t.s s.ui.t s.ui.t.s s.ui.t.c.a_e.s f.r.ui.t.c.a_e.k r.ui.n r.ui.n.s"],["-o","g.-o n.-o s.-o d.i.s.c.-o p.e.s.t.-o j.u.d.-o h.i.pp.-o l.i.m.b.-o"],["ore","m.ore b.ore c.ore s.ore s.t.ore s.n.ore s.c.ore sh.ore"],["aw","s.aw p.aw j.aw l.aw r.aw c.l.aw d.r.aw s.t.r.aw"],["wa","wa.s wa.n.t wa.sh wa.s.p s.wa.n s.wa.p wa.n.d s.wa.t"],["ph","ph.o_e.n ph.o.t.-o ph.o.n.i.c.s g.r.a.ph d.o.l.ph.i.n ph.a.n.t.o.m or.ph.a.n e.l.e.ph.a.n.t"],["eer","d.eer b.eer ch.eer s.t.eer p.eer sh.eer j.eer v.eer"]]],
-[0,[["air","h.air f.air p.air ch.air s.t.air air l.air f.l.air air.p.or.t"],["ow","c.ow n.ow h.ow d.ow.n t.ow.n b.r.ow.n c.r.ow.n c.l.ow.n ow.l"],["old","old c.old g.old h.old b.old f.old t.old s.old s.c.old"],["wor","wor.d wor.k wor.m wor.l.d wor.th wor.sh.i.p wor.d.s wor.k.s wor.m.s"],["igh","h.igh n.igh.t l.igh.t r.igh.t f.igh.t s.igh t.igh.t f.l.igh.t b.r.igh.t"],["dge","b.a.dge e.dge f.u.dge h.e.dge b.r.i.dge j.u.dge l.o.dge r.i.dge d.o.dge"]]]
+[0,[["c","c.a.t c.a.p c.o.t c.u.p c.u.t c.a.n c.o.d c.o.s.t c.e.ll c.e.n.t c.e.m.e.n.t p.e.n.c.i.l c.i.v.i.c"],["k","k.i.t k.i.d k.i.n k.e.p.t s.k.i.p s.k.i.n d.e.s.k t.a.s.k"],["ck","d.u.ck k.i.ck s.o.ck p.i.ck n.e.ck d.e.ck p.a.ck r.o.ck"],["b","b.a.t b.e.d b.i.n b.u.s b.u.d b.i.b b.u.n b.i.t"],["v","v.a.n v.e.t v.a.t v.e.s.t v.i.m v.a.n.s v.e.t.s v.e.n.d"],["l","l.a.p l.i.d l.i.p l.o.t l.e.t l.a.d l.a.m.p l.i.m.p"],["qu","qu.i.t qu.i.d qu.i.p qu.i.ck qu.a.ck qu.i.l.t qu.e.s.t s.qu.i.d"]]],
+[0,[["g","b.a.g g.a.p r.a.g l.e.g p.e.g p.i.g l.o.g b.u.g g.u.m g.u.ll g.i.f.t g.u.l.p"],["y","m.y:2 b.y:2 f.l.y:2 t.r.y:2 c.r.y:2 d.r.y:2 s.k.y:2 sh.y:2 s.p.y:2 f.r.y:2 p.ar.t.y:3 h.a.pp.y:3 p.u.pp.y:3 f.u.nn.y:3 s.u.nn.y:3 b.u.nn.y:3 m.u.mm.y:3 d.a.dd.y:3"],["ee","s.ee b.ee f.ee.d s.ee.d d.ee.p f.ee.t k.ee.p t.r.ee s.ea t.ea p.ea m.ea.t l.ea.f b.ea.n s.ea.t t.ea.m b.ea.ch"],["ai","r.ai.n t.ai.l n.ai.l p.ai.n m.ai.l s.ai.l p.ai.d t.r.ai.n d.ay p.l.ay s.ay h.ay b.ay m.ay p.ay s.t.ay t.r.ay c.l.ay"],["sh","sh.i.p sh.o.p sh.i.n sh.e.d f.i.sh d.i.sh r.u.sh sh.u.t"],["ar","c.ar f.ar b.ar ar.t ar.m f.ar.m p.ar.k c.ar.d"],["ch","ch.i.p ch.o.p ch.i.n ch.a.t m.u.ch s.u.ch r.i.ch ch.e.ck"]]],
+[0,[["j","j.a.m j.e.t j.u.g j.u.m.p j.o.g j.a.b j.i.g j.e.s.t"],["w","w.e.b w.i.n w.e.t w.a.g w.i.n.d w.a_e.v w.a_e.k w.i_e.d"],["or","f.or f.or.k c.or.k b.or.n c.or.n h.or.n sh.or.t s.p.or.t"],["oa","b.oa.t c.oa.t r.oa.d s.oa.p g.oa.t t.oa.d l.oa.d g.oa.l f.oa.m"],["ng","r.i.ng k.i.ng s.o.ng l.o.ng s.i.ng w.i.ng h.a.ng s.a.ng"],["er","h.er f.er.n h.er.d b.ir.d g.ir.l s.ir f.ir.s.t sh.ir.t s.k.ir.t f.ur t.ur.n b.ur.n h.ur.t c.ur.l b.ur.s.t"],["ie","l.ie p.ie t.ie d.ie p.r.ie:2.s.t p.ea.ce b.e.l.ie:2.f f.ie:2.l.d ch.ie:2.f b.r.ie:2.f sh.ie:2.l.d"],["+","g.a_e.m g.a_e.t c.a_e.k m.a_e.k t.a_e.k l.a_e.k n.a_e.m c.a_e.v sh.a_e.k s.n.a_e.k p.e_e.t s.t.e_e.v e_e.v m.e_e.m d.e.l.e_e.t c.o.m.p.e_e.t c.o.m.p.l.e_e.t b.i_e.k l.i_e.k h.i_e.d r.i_e.d t.i_e.m d.i_e.v f.i_e.v l.i_e.n n.i_e.n k.i_e.t h.o_e.m b.o_e.n r.o_e.p p.o_e.l h.o_e.l m.o_e.l j.o_e.k s.t.o_e.n c.o_e.d d.o_e.m r.u_e.d c.u_e.t t.u_e.b t.u_e.n c.u_e.b m.u_e.l r.u_e.l f.l.u_e.t d.u_e.n"]]],
+[0,[["z","z.i.p z.a.p z.a.g z.e.s.t z.oo z.oo.m b.u.zz f.i.zz"],["x","b.o.x f.o.x s.i.x m.i.x w.a.x f.i.x t.a.x n.e.x.t"],["oo","m.oo.n s.oo.n f.oo.d p.oo.l b.oo.t c.oo.l r.oo.f s.p.oo.n b.oo:2.k l.oo:2.k f.oo:2.t g.oo:2.d c.oo:2.k h.oo:2.k w.oo:2.d t.oo:2.k"],["th","th.i.s th.a.t th.e.n th.e.m w.i.th th:2.i.n th:2.i.ck m.o.th:2 p.a.th:2 b.a.th:2 m.a.th:2 th:2.u.d"],["ou","ou.t l.ou.d c.l.ou.d m.ou.th sh.ou.t r.ou.n.d s.ou.n.d f.ou.n.d"],["oi","oi.l c.oi.n j.oi.n b.oi.l f.oi.l s.oi.l p.oi.n.t m.oi.s.t b.oy t.oy j.oy s.oy c.oy p.l.oy"],["ue","c.ue d.ue h.ue ar.g.ue b.l.ue:2 g.l.ue:2 c.l.ue:2 t.r.ue:2"]]],
+[0,[["ui","f.r.ui.t f.r.ui.t.s s.ui.t s.ui.t.s s.ui.t.c.a_e.s f.r.ui.t.c.a_e.k r.ui.n r.ui.n.s"],["-o","g.-o n.-o s.-o d.i.s.c.-o p.e.s.t.-o j.u.d.-o h.i.pp.-o l.i.m.b.-o"],["ore","m.ore b.ore c.ore s.ore s.t.ore s.n.ore s.c.ore sh.ore d.oor f.l.oor f.our p.our c.our.t f.our.th b.oar r.oar s.oar b.oar.d"],["aw","s.aw p.aw j.aw l.aw r.aw c.l.aw d.r.aw s.t.r.aw t.al.k w.al.k ch.al.k s.t.al.k b.a:2.ll c.a:2.ll t.a:2.ll w.a:2.ll f.a:2.ll h.au.l f.au.l.t l.au.n.ch s.au.ce h.au.n.t m.au.l"],["wa","wa.s wa.n.t wa.sh wa.s.p s.wa.n s.wa.p wa.n.d s.wa.t"],["ph","ph.o_e.n ph.o.t.-o ph.o.n.i.c.s g.r.a.ph d.o.l.ph.i.n ph.a.n.t.o.m or.ph.a.n e.l.e.ph.a.n.t"],["eer","d.eer b.eer ch.eer s.t.eer p.eer sh.eer j.eer v.eer"]]],
+[0,[["air","h.air f.air p.air ch.air s.t.air air l.air f.l.air air.p.or.t c.are sh.are d.are b.are r.are h.are s.t.are b.ear p.ear w.ear s.w.ear th.ere th.eir h.eir"],["ow","c.ow n.ow h.ow d.ow.n t.ow.n b.r.ow.n c.r.ow.n c.l.ow.n ow.l"],["old","old c.old g.old h.old b.old f.old t.old s.old s.c.old"],["wor","wor.d wor.k wor.m wor.l.d wor.th wor.sh.i.p wor.d.s wor.k.s wor.m.s"],["igh","h.igh n.igh.t l.igh.t r.igh.t f.igh.t s.igh t.igh.t f.l.igh.t b.r.igh.t"],["dge","b.a.dge e.dge f.u.dge h.e.dge b.r.i.dge j.u.dge l.o.dge r.i.dge d.o.dge"]]]
 ];
 const LV=RAW.map(([a,g])=>({a,g:g.map(([k,w])=>({k,m:k=="+"?[]:(M[k]||k).split(","),w:w.split(" ")}))}));
-const lt=t=>t.includes("_")?t[0]:t.replace("-","");
+const base=t=>t.split(":")[0]; /* "oo:2" = 2.ª variante del grafema */
+const lt=t=>{t=base(t);return t.includes("_")?t[0]:t.replace("-","")};
 const pl=w=>{const T=w.split(".");return T.map(lt).join("")+(T.some(t=>t.includes("_"))?"e":"")};
 const lab=k=>k=="+"?"★ Magic E":k.toUpperCase();
 
@@ -93,31 +95,53 @@ const AL={
   i:"i corta",
   o:"o corta",
   u:"u corta",
-  a_e:"ai",
-  i_e:"ie",
-  o_e:"oa",
-  u_e:"ue",
-  c:"k",
   ck:"k",
   ll:"l",
   zz:"z",
   pp:"p",
-  igh:"ie",
+  nn:"n",
+  mm:"m",
+  dd:"d",
   dge:"j",
   ph:"f",
   ore:"or",
   aw:"or",
   "-o":"oa",
   ui:"oo",
-  ow:"ou",
-  wor:"er"
+  wor:"er",
+  oy:"oi",
+  oor:"or",
+  our:"or",
+  oar:"or",
+  al:"or",
+  au:"or",
+  ce:"s",
+  are:"air",
+  ear:"air",
+  ere:"air",
+  eir:"air"
 };
+/* Fonemas con varios sonidos: nombres EXACTOS de los archivos de la carpeta sounds (sin .mp3).
+   El 1.º es el habitual; las palabras usan el 1.º salvo que lleven ":2", ":3"... (ej. b.oo:2.k = book).
+   La C elige sola: suave (2.º) si la siguiente letra es e / i / y, fuerte (1.º) en el resto. */
+const VAR={
+  c:["c","c (ce-ci)"],
+  ie:["ie (ai)","ie (i)"],
+  oo:["oo","oo_short"],
+  th:["th (d)","th (z)"],
+  ue:["ue (magic e)","ue (u)"],
+  ow:["ow (au)","ow (ou)"],
+  o:["o corta","oo"],
+  a:["a corta","or"],
+  y:["y","y (ai)","y (i)"]
+};
+const MAGIC=["a_e","e_e","i_e","o_e","u_e"];
 const SAYW={tut:"tutt",nan:"nann"};
 
 let run=0;
 let curAudio=null;
 
-function playPurePhoneme(p){
+function playFile(k){
  try{speechSynthesis.cancel()}catch(e){}
  if(curAudio){
   try{
@@ -126,8 +150,6 @@ function playPurePhoneme(p){
   }catch(e){}
   curAudio=null;
  }
- const raw=p.toLowerCase().trim();
- const k=AL[raw]||raw;
  return new Promise(res=>{
   let done=false;
   const finish=()=>{
@@ -143,19 +165,42 @@ function playPurePhoneme(p){
   a.onended=finish;
   a.onerror=()=>{
    console.log('Falta audio:', k);
+   bub('Missing sound file: sounds/'+k+'.mp3');
    finish();
   };
   const pr=a.play();
   if(pr&&typeof pr.catch==="function"){
    pr.catch(()=>{
     console.log('Falta audio:', k);
+    bub('Cannot play sounds/'+k+'.mp3 (open index.html from the Phonics_Friends_App folder)');
     finish();
    });
   }
  });
 }
+function playPurePhoneme(p){const raw=p.toLowerCase().trim();return playFile(AL[raw]||raw)}
 
-const ph=t=>{run++;return playPurePhoneme(t)},sw=w=>{run++;return say(SAYW[pl(w)]||pl(w),.75)};
+/* Archivo de sonido de un segmento DENTRO de su palabra (T = segmentos, i = posición) */
+function snd(T,i){
+ const t=T[i],b=base(t),n=parseInt(t.split(":")[1]||"0",10),v=VAR[b];
+ if(!v)return AL[b]||b;
+ let x=n?n-1:0;
+ if(!n&&b==="c"){const nx=T[i+1];if(nx&&/^[eiy]/.test(base(nx)))x=1}
+ return v[Math.min(x,v.length-1)];
+}
+/* Sonidos del botón de un fonema: todos sus sonidos, uno tras otro */
+const CHIPS={y:["y (ai)","y (i)"],o:["o corta"],a:["a corta"]}; /* el botón Y solo reproduce sus dos sonidos de vocal */
+function chipFiles(g){const k=g.k;if(k==="+")return MAGIC;return CHIPS[k]||VAR[k]||[AL[k]||k]}
+async function playSeq(files,gap,my){
+ for(let i=0;i<files.length;i++){
+  if(my!==run)return;
+  await playFile(files[i]);
+  if(my!==run)return;
+  if(i<files.length-1)await new Promise(r=>setTimeout(r,gap));
+ }
+}
+
+const ph=f=>{run++;return playFile(f)},sw=w=>{run++;return say(SAYW[pl(w)]||pl(w),.75)};
 let ac;function chime(ok){try{ac=ac||new(window.AudioContext||webkitAudioContext)();const t=ac.currentTime;(ok?[523,659,784]:[220,180]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.12;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.12,s+.03);g.gain.exponentialRampToValueAtTime(.0001,s+.3);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.32)})}catch(e){}}
 const bub=t=>$("#bub").textContent=t;
 
@@ -163,12 +208,12 @@ function rw(w,cw,fs){
  const T=w.split("."),sp=T.some(t=>t.includes("_")),box=el("div","w"+(sp?" sp":""));
  box.style.cssText=`--cw:${cw}px;--fs:${fs}px`;
  const row=el("div","row");let x=0,sx=0;box.ms=[];
- T.forEach(t=>{
+ T.forEach((t,ti)=>{
   const L=lt(t),n=L.length,u=el("div","u");u.style.width=n*cw+"px";
   const l=el("div","l");[...L].forEach(c=>l.append(el("span",0,c)));
-  const m=el("div","mk "+(n>1?"n":"d"));m.s=t;m.title=lab(t);
+  const m=el("div","mk "+(n>1?"n":"d"));m.s=t;m.f=snd(T,ti);m.title=lab(base(t));
   
-  m.onclick=e=>{e.stopPropagation();ph(t)};
+  m.onclick=e=>{e.stopPropagation();ph(m.f)};
   
   if(t.includes("_"))sx=x+cw/2;box.ms.push(m);u.append(l,m);row.append(u);x+=n*cw
  });
@@ -179,25 +224,44 @@ function rw(w,cw,fs){
   const tk=T.find(t=>t.includes("_")),d=`M${sx},28 Q${(sx+ex)/2},-12 ${ex},28`;
   const a=document.createElementNS(ns,"path");a.setAttribute("d",d);const h=document.createElementNS(ns,"path");h.setAttribute("d",d);h.setAttribute("class","h");
   
-  h.onclick=e=>{e.stopPropagation();ph(tk)};
+  h.onclick=e=>{e.stopPropagation();ph(snd(T,T.indexOf(tk)))};
   sv.append(a,h);box.append(sv)
  }
  box.append(row);box.onclick=()=>sw(w);box.pw=w;return box
 }
 
 let lv=0,gi=-1,view="learn",gm="find",st=null;
-function chips(){const c=$("#lv");c.innerHTML="";LV.forEach((L,i)=>{const b=el("button","chip"+(i==lv?" on":""),`Level ${i+1}`);b.onclick=()=>{lv=i;gi=-1;st=null;chips();render()};c.append(b)})}
-function render(){$("#tl").className=view=="learn"?"on":"";$("#tp").className=view=="play"?"on":"";view=="learn"?learn():games()}
+/* ===== Acceso por nivel (contraseñas guardadas como huella, no en texto) ===== */
+function pfH(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+const PWH=["x1y72f28t6","8ffj89j0f0","2gd2hka2kwt","1p21wyomksu","1488ovmdue4","25s68ajpkus","w41awlxf1k","1xd64mvv64d"];
+const hashPw=(i,pw)=>pfH("pf"+(i+1)+":"+String(pw).trim().toLowerCase());
+window.pfHash=(nivel,clave)=>console.log(hashPw(nivel-1,clave)); /* consola: pfHash(3,"nueva") -> huella para PWH[2] */
+const KEY="pf_unlocked_levels";let open=new Set();
+try{(JSON.parse(localStorage.getItem(KEY)||"[]")).forEach(i=>{if(PWH[i]!==undefined)open.add(i)})}catch(e){}
+const isOpen=i=>open.has(i);
+function unlock(i){open.add(i);try{localStorage.setItem(KEY,JSON.stringify([...open]))}catch(e){}}
+function lockScreen(){
+ const m=$("#main");m.innerHTML="";bub(`Level ${lv+1} is locked 🔒`);
+ const p=el("div","panel");p.append(el("div","lockic","🔒"),el("h2",0,`Level ${lv+1}`),el("p","hint","Enter the password for this level to unlock it."));
+ const inp=el("input","pw");inp.type="password";inp.placeholder="Password";inp.autocomplete="off";inp.setAttribute("aria-label","Password");
+ const msg=el("p","hint pwmsg"),btn=el("button","btn pri","Unlock");
+ const go=()=>{if(hashPw(lv,inp.value)===PWH[lv]){unlock(lv);chips();render();bub(`Level ${lv+1} unlocked! 🎉`)}else{msg.textContent="Wrong password, try again.";msg.style.color="var(--bad)";inp.select()}};
+ btn.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
+ p.append(inp,el("br"),btn,msg);m.append(p);
+}
+
+function chips(){const c=$("#lv");c.innerHTML="";LV.forEach((L,i)=>{const b=el("button","chip"+(i==lv?" on":""),`Level ${i+1}`+(isOpen(i)?"":" 🔒"));b.onclick=()=>{lv=i;gi=-1;st=null;chips();render()};c.append(b)})}
+function render(){$("#tl").className=view=="learn"?"on":"";$("#tp").className=view=="play"?"on":"";if(!isOpen(lv)){lockScreen();return}view=="learn"?learn():games()}
 $("#tl").onclick=()=>{view="learn";render()};$("#tp").onclick=()=>{view="play";st=null;render()};
 
 function learn(){
  const m=$("#main");m.innerHTML="";const L=LV[lv];
  const c=el("div","chips"),all=el("button","chip"+(gi<0?" on":""),"All");all.onclick=()=>{gi=-1;learn()};c.append(all);
- L.g.forEach((g,i)=>{const b=el("button","chip"+(gi==i?" on":""),lab(g.k));b.onclick=()=>{gi=i;if(g.k!=="+")ph(g.k);learn()};c.append(b)});
+ L.g.forEach((g,i)=>{const b=el("button","chip"+(gi==i?" on":""),lab(g.k));b.onclick=()=>{gi=i;learn();const my=++run;if(g.k!=="+")playSeq(chipFiles(g),650,my)};c.append(b)});
  m.append(c,el("div","hint","Tap the word or 🔊 to hear the whole word · tap a dot, line or arc to hear just that sound · 🐢 = sound it out."));
  
  const gr=el("div","grid");(gi<0?L.g:[L.g[gi]]).forEach(g=>g.w.forEach(w=>{
-  const segments=w.split("."),n=w.replace(/\./g,"").length,card=el("div","card"),b=rw(w,n>7?30:n>5?36:42,n>7?30:n>5?36:42),t=el("div","tools"),s=el("button",0,"🔊"),o=el("button",0,"🐢");
+  const segments=w.split("."),n=pl(w).length,card=el("div","card"),b=rw(w,n>7?30:n>5?36:42,n>7?30:n>5?36:42),t=el("div","tools"),s=el("button",0,"🔊"),o=el("button",0,"🐢");
   
   s.onclick=()=>sw(w);
   
@@ -206,7 +270,7 @@ function learn(){
    const myRun=++run;
    for(let i=0;i<segments.length;i++){
     if(myRun!==run)return;
-    await playPurePhoneme(segments[i]);
+    await playFile(snd(segments,i));
     if(myRun!==run)return;
     if(i<segments.length-1){
      await new Promise(r=>setTimeout(r,220));
